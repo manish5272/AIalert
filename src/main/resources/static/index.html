@@ -1,19 +1,35 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AIalert</title>
-<style>
-:root{--bg:#0B0B0D;--accent:#E5262F;--text:#F4F1EC}
-body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;margin:0;padding:2rem}
-h1{font-family:Georgia,serif;font-size:3rem;margin:0 0 .5rem}
-a{color:var(--accent)}
-</style>
+
+    <h2>Events</h2>
+    <ul id="events"></ul>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AIalert</title>
+    <style>
+        :root { --bg:#0B0B0D; --accent:#E5262F; --text:#F4F1EC }
+        body { background:var(--bg); color:var(--text); font-family:system-ui; padding:1rem }
+        .view { position:relative; max-width:640px }
+        video, canvas { width:100%; display:block }
+        canvas { position:absolute; top:0; left:0 }
+        button, a { color:var(--accent) }
+    </style>
 </head>
 <body>
 <h1>AIalert</h1>
-<p>You’re logged in. The camera arrives on Day 2.</p>
+<p id="status">Loading face models…</p>
+<button id="camera">Start camera</button>
+<input id="file" type="file" accept="video/*">
+<div class="view">
+    <video id="video" muted playsinline loop></video>
+    <canvas id="overlay"></canvas>
+</div>
+<p><input id="name" placeholder="Person’s name"> <button id="enrol">Save face</button></p>
+<ul id="list"></ul>
 <a href="/logout">Log out</a>
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

@@ -1,11 +1,16 @@
-package com.aialert;
+package com.aialert.congif;
 
+import com.aialert.model.AppUser;
+import com.aialert.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.*;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.userdetails.*;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 public class SecurityConfig {
@@ -21,6 +26,15 @@ public class SecurityConfig {
         return name -> users.findByUsername(name)
             .map(u -> User.withUsername(u.getUsername()).password(u.getPassword()).roles("USER").build())
             .orElseThrow(() -> new UsernameNotFoundException(name));
+    }
+
+
+    @Bean
+    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+                .formLogin(Customizer.withDefaults())
+                .csrf(csrf -> csrf.spa());
+        return http.build();
     }
 
     // Creates the first account from environment variables

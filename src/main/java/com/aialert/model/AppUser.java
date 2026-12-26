@@ -1,4 +1,4 @@
-package com.aialert;
+package com.aialert.model;
 
 import jakarta.persistence.*;
 
