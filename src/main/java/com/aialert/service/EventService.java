@@ -8,9 +8,12 @@ import org.springframework.stereotype.Service;
 @Service
 public class EventService {
     private final EventRepository events;
+    private final AlertService alerts;
 
-    public EventService(EventRepository events) {
+    public EventService(EventRepository events,AlertService alerts) {
         this.events = events;
+        this.alerts = alerts;
+
     }
 
     public List<Event> list() {
@@ -18,7 +21,9 @@ public class EventService {
     }
 
     public Event addUnknown(String snapshot) {
-        return events.save(new Event("Unknown", snapshot));
+        Event saved = events.save(new Event("Unknown", snapshot));
+        alerts.send(snapshot);
+        return saved;
     }
 
     public void delete(Long id) {

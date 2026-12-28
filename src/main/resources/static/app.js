@@ -3,6 +3,12 @@ const video = $('video'), overlay = $('overlay');
 const MODELS = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model/';
 let known = [], latest = [];
 
+
+$('notify').onclick = async () => {
+    const result = await Notification.requestPermission();
+    $('status').textContent = 'Notifications: ' + result;
+};
+
 async function start() {
     await faceapi.nets.tinyFaceDetector.loadFromUri(MODELS);
     await faceapi.nets.faceLandmark68Net.loadFromUri(MODELS);
@@ -60,7 +66,7 @@ async function detect() {
                 new faceapi.draw.DrawBox(f.detection.box, { label: match(f.descriptor) })
                     .draw(overlay);
             });
-            await logIfUnknown();
+            await logIfUnknown().catch(console.error);
         }
     }
     setTimeout(detect, 300);
@@ -77,6 +83,9 @@ async function logIfUnknown() {
     shot.height = 320 * video.videoHeight / video.videoWidth;
     shot.getContext('2d').drawImage(video, 0, 0, shot.width, shot.height);
     await api('/api/events', 'POST', { snapshot: shot.toDataURL('image/jpeg', 0.7) });
+    if (window.Notification?.permission === 'granted') {
+        new Notification('AIalert', { body: 'Unknown person detected' });
+    }
     await loadEvents();
 }
 
