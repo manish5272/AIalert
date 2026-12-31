@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AIalert | Log in</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="/css/theme.css" rel="stylesheet">
+    <link href="/css/login.css" rel="stylesheet">
+    <link href="/css/sections.css" rel="stylesheet">
+    <script src="/js/theme.js"></script>
+</head>
+<body>
+<nav>
+    <strong><span>AI</span>alert</strong>
+    <button id="theme">Light / Dark</button>
+</nav>
+
+<section class="hero">
+    <div>
+        <h1>Know when a stranger is at your camera.</h1>
+        <p>AIalert spots unfamiliar faces and sends a snapshot to your phone.</p>
+        <a href="#about">See how it works</a>
+    </div>
+    <form id="login">
+        <h2>Log in</h2>
+        <label>Username <input name="username" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button>Log in</button>
+        <p id="message" role="alert"></p>
+    </form>
+</section>
+
+<section id="about">
+    <h2>Highlights</h2>
+    <div class="grid">
+        <article><h3>Runs in your browser</h3><p>Live video stays on your device.</p></article>
+        <article><h3>Knows your people</h3><p>Saved faces are labelled by name.</p></article>
+        <article><h3>Motion aware</h3><p>Face detection runs when something moves.</p></article>
+        <article><h3>Instant alerts</h3><p>Telegram photo and browser notification.</p></article>
+    </div>
+</section>
+
+<section id="how" class="full">
+    <h2>How it works</h2>
+    <div class="steps">
+        <article><b>1</b><h3>Log in</h3><p>Your dashboard is protected by Spring Security.</p></article>
+        <article><b>2</b><h3>Save known faces</h3><p>Each face becomes 128 numbers that can be compared.</p></article>
+        <article><b>3</b><h3>Choose a video source</h3><p>Use your webcam or upload a video.</p></article>
+        <article><b>4</b><h3>Detect motion</h3><p>Face detection runs after something moves.</p></article>
+        <article><b>5</b><h3>Match faces</h3><p>Anyone without a close match is marked Unknown.</p></article>
+        <article><b>6</b><h3>Get alerted</h3><p>A snapshot is logged and sent to Telegram.</p></article>
+    </div>
+    <p class="note">Face data and snapshots are stored on the server. Alert snapshots go to Telegram.</p>
+</section>
+
+<section id="tech" class="full">
+    <h2>Built with</h2>
+    <div class="stack">
+        <div><h3>Frontend</h3><p>HTML, CSS, JavaScript</p></div>
+        <div><h3>Backend</h3><p>Java 21, Spring Boot, Spring Security, JPA</p></div>
+        <div><h3>AI</h3><p>face-api and frame differencing</p></div>
+        <div><h3>Data and alerts</h3><p>TiDB, Telegram Bot API</p></div>
+        <div><h3>Deployment</h3><p>Docker, Render, GitHub</p></div>
+    </div>
+</section>
+
+<section id="me">
+    <h2>About me</h2>
+    <p>I’m Manish, a developer who enjoys building practical projects with Java and Spring Boot.
+        I’ve also worked on CampusBugs, TravelEasy with Salesforce, and an AI surveillance project
+        with OpenCV and YOLO. AIalert brings my backend and computer vision interests together.</p>
+    <a href="https://github.com/manish5272" target="_blank" rel="noopener">See my GitHub</a>
+</section>
+
+<script src="/js/login.js"></script>
+</body>
+</html>

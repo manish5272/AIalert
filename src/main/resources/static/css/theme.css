@@ -1,0 +1,4 @@
+:root { --bg:#000; --panel:#141414; --text:#fff; --muted:#B3B3B3;
+    --border:#333; --accent:#E50914; color-scheme:dark }
+:root[data-theme="light"] { --bg:#fff; --panel:#F3F2F2; --text:#141414;
+    --muted:#555; --border:#D2D2D2; --accent:#D10812; color-scheme:light }

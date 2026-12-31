@@ -1,4 +1,4 @@
-:root { --bg:#0B0B0D; --panel:#17171B; --accent:#E5262F; --text:#F4F1EC; --muted:#A5A19B }
+
 * { box-sizing: border-box }
 body { background:var(--bg); color:var(--text); font-family:Inter,system-ui,sans-serif;
     max-width:1100px; margin:auto; padding:1.5rem }
@@ -10,7 +10,7 @@ a { color:var(--text) }
 main { display:grid; grid-template-columns:2fr 1fr; gap:2rem; margin-bottom:2rem }
 .bar { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.75rem }
 button, input { font:inherit; border-radius:8px; padding:.6rem 1rem;
-    border:1px solid #333; background:var(--panel); color:var(--text) }
+    border:1px solid var(--border); background:var(--panel); color:var(--text) }
 button { cursor:pointer }
 button:hover { border-color:var(--accent) }
 #camera, #enrol { background:var(--accent); border-color:var(--accent); color:#fff }
